@@ -1,0 +1,30 @@
+phone ip: 192.168.1.8
+
+check connected to phone : adb devices
+adb tcpip 5555
+adb reverse tcp:8081 tcp:5555
+adb connect 192.168.1.8:5555
+
+npx react-native start --reset-cache
+npx react-native start --port 8088
+install app : npx react-native run-android --port 8088
+for console log : npx react-native log-android
+
+----- kill port
+taskkill /PID 8740 /F
+
+rm -rf package-lock.json
+rm -rf node_modules
+npm install
+
+
+rm package-lock.json
+rm -rf node_modules
+npm cache clean --force
+npm install
+cd android
+gradlew clean
+cd ..
+npx react-native start --reset-cache
+
+npx react-native run-android
